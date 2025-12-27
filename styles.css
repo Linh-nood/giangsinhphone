@@ -1165,10 +1165,56 @@ body {
 }
 
 /* ============ Responsive Design ============ */
+
+/* Mobile-first touch improvements */
+@media (hover: none) and (pointer: coarse) {
+    /* Touch-friendly tap targets */
+    a, button, .btn, .music-btn, .interactive-heart, .intro-heart-container {
+        min-height: 44px;
+        min-width: 44px;
+    }
+    
+    /* Remove hover effects on touch devices */
+    .glass-card:hover {
+        transform: none;
+    }
+    
+    /* Active states for touch feedback */
+    button:active, .btn:active {
+        transform: scale(0.95);
+        opacity: 0.9;
+    }
+}
+
+/* Tablet & Small Desktop */
+@media (max-width: 1024px) {
+    :root {
+        --section-padding: 80px 20px;
+        --card-padding: 30px;
+    }
+    
+    .gallery-grid {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+}
+
+/* Mobile Landscape & Tablet Portrait */
 @media (max-width: 768px) {
     :root {
         --section-padding: 60px 15px;
         --card-padding: 25px;
+    }
+    
+    /* Prevent horizontal overflow */
+    html, body {
+        overflow-x: hidden;
+        max-width: 100vw;
+    }
+    
+    /* Better text sizing for readability */
+    body {
+        font-size: 16px;
+        -webkit-text-size-adjust: 100%;
     }
 
     .title-main {
@@ -1177,6 +1223,29 @@ body {
 
     .title-line {
         font-size: 1.3rem;
+    }
+    
+    /* Intro screen mobile */
+    .intro-line {
+        font-size: 2.5rem;
+    }
+    
+    .intro-subline {
+        font-size: 1.2rem;
+    }
+    
+    .intro-heart-container {
+        width: 150px;
+        height: 150px;
+    }
+    
+    .intro-heart {
+        font-size: 80px;
+    }
+    
+    .intro-hint {
+        font-size: 1rem;
+        padding: 0 20px;
     }
 
     .countdown-timer {
@@ -1221,6 +1290,8 @@ body {
     .close-modal-btn {
         top: -50px;
         right: 0;
+        width: 44px;
+        height: 44px;
     }
 
     .floating-item {
@@ -1230,8 +1301,8 @@ body {
     .music-btn {
         top: 10px;
         right: 10px;
-        width: 40px;
-        height: 40px;
+        width: 44px;
+        height: 44px;
     }
 
     .interactive-heart {
@@ -1246,33 +1317,81 @@ body {
         padding: 15px 35px;
         font-size: 1.2rem;
     }
+    
+    /* Glass cards mobile */
+    .glass-card {
+        margin: 0 10px;
+        padding: 20px;
+    }
+    
+    /* Hero section mobile */
+    .hero-content {
+        padding: 30px 20px;
+    }
 
     .letter-container {
         padding: 25px;
     }
 }
 
+/* Small Mobile Phones */
 @media (max-width: 480px) {
+    :root {
+        --section-padding: 40px 12px;
+        --card-padding: 18px;
+    }
+    
     .title-main {
-        font-size: 2rem;
+        font-size: 1.8rem;
     }
 
     .hero-subtitle {
-        font-size: 1rem;
+        font-size: 0.95rem;
         flex-wrap: wrap;
+        gap: 8px;
+    }
+    
+    /* Intro screen small mobile */
+    .intro-line {
+        font-size: 2rem;
+    }
+    
+    .intro-subline {
+        font-size: 1rem;
+    }
+    
+    .intro-heart-container {
+        width: 120px;
+        height: 120px;
+        margin-bottom: 30px;
+    }
+    
+    .intro-heart {
+        font-size: 60px;
+    }
+    
+    .intro-hint {
+        font-size: 0.9rem;
     }
 
     .time-block {
         min-width: 50px;
+        padding: 8px 12px;
     }
 
     .time-value {
         font-size: 1.5rem;
     }
+    
+    .time-label {
+        font-size: 0.7rem;
+    }
 
     .gallery-item {
-        width: 120px;
-        height: 120px;
+        width: 100%;
+        max-width: 280px;
+        height: auto;
+        aspect-ratio: 1;
     }
 
     .placeholder-image i {
@@ -1280,7 +1399,132 @@ body {
     }
 
     .love-text {
-        font-size: 2rem;
+        font-size: 1.8rem;
+    }
+    
+    .love-subtext {
+        font-size: 0.9rem;
+    }
+    
+    /* Section headers small mobile */
+    .section-header h2 {
+        font-size: 1.5rem;
+    }
+    
+    .section-header p {
+        font-size: 0.95rem;
+    }
+    
+    /* Letter section mobile */
+    .letter-container {
+        padding: 20px 15px;
+    }
+    
+    .letter-text {
+        font-size: 1rem;
+        line-height: 1.8;
+    }
+    
+    /* Floating elements smaller on mobile */
+    .floating-item {
+        font-size: 0.8rem;
+    }
+    
+    /* Music button */
+    .music-btn {
+        width: 40px;
+        height: 40px;
+    }
+    
+    /* Modal adjustments */
+    .close-modal-btn {
+        top: 10px;
+        right: 10px;
+        width: 40px;
+        height: 40px;
+        position: fixed;
+    }
+    
+    /* Footer mobile */
+    .footer {
+        padding: 20px 15px;
+        margin: 30px 10px 10px;
+    }
+    
+    .footer p {
+        font-size: 0.9rem;
+    }
+}
+
+/* Extra Small Phones (iPhone SE, etc.) */
+@media (max-width: 375px) {
+    .title-main {
+        font-size: 1.6rem;
+    }
+    
+    .intro-line {
+        font-size: 1.7rem;
+    }
+    
+    .intro-heart-container {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .intro-heart {
+        font-size: 50px;
+    }
+    
+    .countdown-timer {
+        gap: 10px;
+    }
+    
+    .time-block {
+        min-width: 45px;
+        padding: 6px 10px;
+    }
+    
+    .time-value {
+        font-size: 1.3rem;
+    }
+    
+    .glass-card {
+        padding: 15px;
+        margin: 0 5px;
+        border-radius: 16px;
+    }
+}
+
+/* Landscape Mode on Mobile */
+@media (max-height: 500px) and (orientation: landscape) {
+    .intro-screen {
+        padding: 20px;
+    }
+    
+    .intro-title {
+        margin-bottom: 20px;
+    }
+    
+    .intro-line {
+        font-size: 1.8rem;
+    }
+    
+    .intro-heart-container {
+        width: 80px;
+        height: 80px;
+        margin-bottom: 15px;
+    }
+    
+    .intro-heart {
+        font-size: 40px;
+    }
+    
+    .intro-hint {
+        font-size: 0.85rem;
+    }
+    
+    :root {
+        --section-padding: 40px 20px;
     }
 }
 
